@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFlux - Streaming Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Glassmorphic -->
+    <header id="main-header">
+        <div class="logo" onclick="window.location.reload()">Cine<span>Flux</span></div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-category="all">Home</a>
+            <a href="#" class="nav-item" data-category="movies">Filmes</a>
+            <a href="#" class="nav-item" data-category="series">Séries</a>
+            <a href="#" class="nav-item" data-category="animes">Animes</a>
+        </nav>
+        <div class="header-right">
+            <div class="search-container">
+                <!-- SVG magnifying glass -->
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" class="search-input" placeholder="Pesquisar títulos...">
+            </div>
+            <div class="user-profile">
+                <!-- Simulating user avatar with generated image or premium default SVG -->
+                <svg class="user-avatar" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.05)"></circle>
+                    <path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                    <path d="M4.5 19.5c1-3.5 4-6 7.5-6s6.5 2.5 7.5 6"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Hero Slider -->
+        <section class="hero-slider" id="hero-slider">
+            <!-- Slides dynamically populated via JavaScript for high fidelity and maintainability -->
+            <!-- Navigation controls -->
+            <button class="slider-control slider-prev" id="slider-prev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="slider-control slider-next" id="slider-next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+            <!-- Vertical indicators (Diamonds) -->
+            <div class="slider-indicators" id="slider-indicators">
+                <!-- Dynamically created -->
+            </div>
+        </section>
+
+        <!-- Categories & Filter Tabs -->
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-title">Categorias</div>
+                <div class="categories-nav">
+                    <button class="category-tab active" data-filter="all">Todos</button>
+                    <button class="category-tab" data-filter="movies">Filmes</button>
+                    <button class="category-tab" data-filter="series">Séries</button>
+                    <button class="category-tab" data-filter="animes">Animes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue Watching Section -->
+        <section class="content-section" id="continue-section">
+            <div class="section-header">
+                <div class="section-title">Continuar Assistindo</div>
+            </div>
+            <div class="continue-grid" id="continue-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Trending Grid Section -->
+        <section class="content-section" id="catalog-section">
+            <div class="section-header">
+                <div class="section-title" id="catalog-title">Títulos em Destaque</div>
+            </div>
+            <div class="media-grid" id="catalog-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Top 10 Section -->
+        <section class="content-section" id="top10-section">
+            <div class="section-header">
+                <div class="section-title">Top 10 Hoje</div>
+            </div>
+            <div class="top10-grid" id="top10-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Video Player Modal -->
+    <div class="modal-overlay" id="video-modal">
+        <button class="close-modal" id="close-modal">&times;</button>
+        <div class="video-container" id="video-container">
+            <video id="custom-video" preload="metadata">
+                <!-- Dynamic video src via JS -->
+            </video>
+            
+            <!-- Sleek Control Panel -->
+            <div class="video-controls">
+                <div class="progress-area" id="video-progress-area">
+                    <div class="progress-bar" id="video-progress-bar"></div>
+                </div>
+                <div class="controls-row">
+                    <div class="controls-left">
+                        <button class="control-btn" id="play-pause-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </button>
+                        <div class="volume-container">
+                            <button class="control-btn" id="volume-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                </svg>
+                            </button>
+                            <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="0.8">
+                        </div>
+                        <div class="time-display">
+                            <span id="current-time">0:00</span> / <span id="total-duration">0:00</span>
+                        </div>
+                    </div>
+                    <div class="controls-right">
+                        <button class="control-btn" id="fullscreen-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-logo">Cine<span>Flux</span></div>
+                <p>Seu destino definitivo para streaming de filmes, séries e animes em alta fidelidade.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegar</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="window.location.reload()">Início</a></li>
+                    <li><a href="#" class="footer-filter" data-filter="movies">Filmes</a></li>
+                    <li><a href="#" class="footer-filter" data-filter="series">Séries</a></li>
+                    <li><a href="#" class="footer-filter" data-filter="animes">Animes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Políticas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:contato@cineflux.com">contato@cineflux.com</a></li>
+                    <li><a href="#">+55 11 99999-9999</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 CineFlux Streaming. Todos os direitos reservados.</div>
+            <div class="social-links">
+                <a href="#" class="social-icon">Facebook</a>
+                <a href="#" class="social-icon">Twitter</a>
+                <a href="#" class="social-icon">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend logic integration -->
+    <script src="renderer.js"></script>
+</body>
+</html>
